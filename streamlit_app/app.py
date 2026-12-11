@@ -37,7 +37,7 @@ PIPELINE_PATH = os.path.join(
 st.title("💳 Credit Card Fraud Detection System")
 
 st.markdown("""
-### Automated Fraud Detection Using Machine Learning
+#### Automated Fraud Detection Using Machine Learning
 
 This application analyses transaction data and
 identifies potentially fraudulent transactions.
@@ -72,9 +72,35 @@ except Exception as e:
     st.stop()
 
 
+@st.cache_data
 def get_options(key):
     values = dd_dict.get(key, [])
     return values if values else ["Not available"]
+
+
+def get_default_str(key, fallback=""):
+    values = dd_dict.get(key, [])
+    return str(values[0]) if values else fallback
+
+
+def get_default_int(key, fallback=0):
+    values = dd_dict.get(key, [])
+    if values:
+        try:
+            return int(float(values[0]))
+        except (ValueError, TypeError):
+            pass
+    return fallback
+
+
+def get_default_float(key, fallback=0.0):
+    values = dd_dict.get(key, [])
+    if values:
+        try:
+            return float(values[0])
+        except (ValueError, TypeError):
+            pass
+    return fallback
 
 
 def get_fraud_probability(model, data):
@@ -106,7 +132,6 @@ menu = st.sidebar.radio(
 
 st.sidebar.markdown("---")
 st.sidebar.info("AI & DS Engineering Project")
-
 
 # ==========================================
 # DASHBOARD
@@ -216,7 +241,7 @@ if menu == "Dashboard":
             ).encode("utf-8")
 
             st.download_button(
-                "⬇ Download Prediction Report",
+                "⬇️ Download Prediction Report",
                 data=csv,
                 file_name="fraud_detection_results.csv",
                 mime="text/csv"
@@ -244,92 +269,98 @@ elif menu == "Single Transaction":
     st.header("🔍 Single Transaction Prediction")
 
     st.write(
-        "Enter sample transaction details below."
+        "Enter sample transaction details below and click Predict Fraud."
     )
 
     with st.form("single_input"):
 
-        trans_date_trans_time = st.text_input(
-            "Transaction DateTime"
-        )
+        col1, col2 = st.columns(2)
 
-        cc_num = st.text_input(
-            "Dummy Card Number",
-            help="Use fictional sample data only."
-        )
+        with col1:
+            trans_date_trans_time = st.text_input(
+                "Transaction DateTime",
+                value="2020-06-21 12:14:25"
+            )
+            cc_num = st.text_input(
+                "Dummy Card Number",
+                value="4000000000000000",
+                help="Use fictional sample data only."
+            )
+            merchant = st.text_input(
+                "Merchant",
+                value=get_default_str("merchant", "fraud_Rippin, Kub and Mann")
+            )
+            category = st.selectbox(
+                "Category", get_options("category")
+            )
+            amt = st.number_input(
+                "Transaction Amount",
+                min_value=0.0,
+                value=50.0
+            )
+            first_name = st.text_input("First Name", value="John")
+            last_name = st.text_input("Last Name", value="Doe")
+            gender = st.selectbox("Gender", ["M", "F"])
+            dob = st.text_input("Date of Birth", value="1990-01-01")
+            job = st.text_input(
+                "Job",
+                value=get_default_str("job", "Engineer")
+            )
 
-        merchant = st.selectbox(
-            "Merchant", get_options("merchant")
-        )
-
-        category = st.selectbox(
-            "Category", get_options("category")
-        )
-
-        amt = st.number_input(
-            "Transaction Amount",
-            min_value=0.0,
-            value=1.0
-        )
-
-        first_name = st.text_input("First Name")
-        last_name = st.text_input("Last Name")
-
-        gender = st.selectbox(
-            "Gender", ["M", "F"]
-        )
-
-        street = st.selectbox(
-            "Street", get_options("street")
-        )
-
-        city = st.selectbox(
-            "City", get_options("city")
-        )
-
-        state = st.selectbox(
-            "State", get_options("state")
-        )
-
-        zip_code = st.selectbox(
-            "ZIP Code", get_options("zip")
-        )
-
-        lat = st.selectbox(
-            "Latitude", get_options("lat")
-        )
-
-        long_value = st.selectbox(
-            "Longitude", get_options("long")
-        )
-
-        city_pop = st.number_input(
-            "City Population", min_value=0
-        )
-
-        job = st.selectbox(
-            "Job", get_options("job")
-        )
-
-        dob = st.text_input("Date of Birth")
-
-        trans_num = st.text_input(
-            "Transaction Number"
-        )
-
-        unix_time = st.number_input(
-            "Unix Time", min_value=0
-        )
-
-        merch_lat = st.selectbox(
-            "Merchant Latitude",
-            get_options("merch_lat")
-        )
-
-        merch_long = st.selectbox(
-            "Merchant Longitude",
-            get_options("merch_long")
-        )
+        with col2:
+            street = st.text_input(
+                "Street",
+                value=get_default_str("street", "123 Sample St")
+            )
+            city = st.text_input(
+                "City",
+                value=get_default_str("city", "New York")
+            )
+            state = st.selectbox(
+                "State", get_options("state")
+            )
+            zip_code = st.number_input(
+                "ZIP Code",
+                min_value=0,
+                value=get_default_int("zip", 10001),
+                step=1
+            )
+            city_pop = st.number_input(
+                "City Population",
+                min_value=0,
+                value=50000,
+                step=100
+            )
+            lat = st.number_input(
+                "Latitude",
+                value=get_default_float("lat", 40.7128),
+                format="%.6f"
+            )
+            long_value = st.number_input(
+                "Longitude",
+                value=get_default_float("long", -74.0060),
+                format="%.6f"
+            )
+            merch_lat = st.number_input(
+                "Merchant Latitude",
+                value=get_default_float("merch_lat", 40.7128),
+                format="%.6f"
+            )
+            merch_long = st.number_input(
+                "Merchant Longitude",
+                value=get_default_float("merch_long", -74.0060),
+                format="%.6f"
+            )
+            trans_num = st.text_input(
+                "Transaction Number",
+                value="TXN_SAMPLE_001"
+            )
+            unix_time = st.number_input(
+                "Unix Time",
+                min_value=0,
+                value=1371816865,
+                step=1
+            )
 
         submitted = st.form_submit_button(
             "Predict Fraud",
@@ -363,10 +394,11 @@ elif menu == "Single Transaction":
         }])
 
         try:
-            prediction = pipe.predict(input_df)[0]
-            probabilities = get_fraud_probability(
-                pipe, input_df
-            )
+            with st.spinner("Running prediction..."):
+                prediction = pipe.predict(input_df)[0]
+                probabilities = get_fraud_probability(
+                    pipe, input_df
+                )
 
             st.subheader("Prediction Result")
 
@@ -406,32 +438,32 @@ else:
     st.header("📘 About the Project")
 
     st.write("""
-    **Project Title:** Automated Credit Card Fraud
-    Detection System Using Machine Learning
+**Project Title:** Automated Credit Card Fraud
+Detection System Using Machine Learning
 
-    **Objective:**
+**Objective:**
 
-    To analyse financial transaction data and identify
-    potentially fraudulent transactions using a trained
-    machine-learning pipeline.
+To analyse financial transaction data and identify
+potentially fraudulent transactions using a trained
+machine-learning pipeline.
 
-    **Technologies Used:**
-    - Python
-    - Streamlit
-    - Pandas
-    - Scikit-learn
-    - Plotly
+**Technologies Used:**
+- Python
+- Streamlit
+- Pandas
+- Scikit-learn
+- Plotly
 
-    **Main Features:**
-    1. CSV Batch Prediction
-    2. Single Transaction Prediction
-    3. Fraud Probability
-    4. Interactive Dashboard
-    5. Prediction Report Download
+**Main Features:**
+1. CSV Batch Prediction
+2. Single Transaction Prediction
+3. Fraud Probability
+4. Interactive Dashboard
+5. Prediction Report Download
 
-    **Limitations:**
+**Limitations:**
 
-    Model predictions depend on the training dataset
-    and model quality. This academic application is
-    not a production banking security system.
-    """)
+Model predictions depend on the training dataset
+and model quality. This academic application is
+not a production banking security system.
+""")
