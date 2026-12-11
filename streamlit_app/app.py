@@ -279,16 +279,16 @@ elif menu == "Single Transaction":
         with col1:
             trans_date_trans_time = st.text_input(
                 "Transaction DateTime",
-                value="2020-06-21 12:14:25"
+                value="2026-12-01 10:30:00"
             )
             cc_num = st.text_input(
                 "Dummy Card Number",
-                value="4000000000000000",
+                value="4000000000001001",
                 help="Use fictional sample data only."
             )
             merchant = st.text_input(
                 "Merchant",
-                value=get_default_str("merchant", "fraud_Rippin, Kub and Mann")
+                value="fraud_Bharat Mart"
             )
             category = st.selectbox(
                 "Category", get_options("category")
@@ -296,69 +296,70 @@ elif menu == "Single Transaction":
             amt = st.number_input(
                 "Transaction Amount",
                 min_value=0.0,
-                value=50.0
+                value=45.50
             )
-            first_name = st.text_input("First Name", value="John")
-            last_name = st.text_input("Last Name", value="Doe")
+            first_name = st.text_input("First Name", value="Pawan")
+            last_name = st.text_input("Last Name", value="Meena")
             gender = st.selectbox("Gender", ["M", "F"])
-            dob = st.text_input("Date of Birth", value="1990-01-01")
+            dob = st.text_input("Date of Birth", value="2005-06-18")
             job = st.text_input(
                 "Job",
-                value=get_default_str("job", "Engineer")
+                value="Software Engineer"
             )
 
         with col2:
             street = st.text_input(
                 "Street",
-                value=get_default_str("street", "123 Sample St")
+                value="101 Station Road"
             )
             city = st.text_input(
                 "City",
-                value=get_default_str("city", "New York")
+                value="Jodhpur"
             )
-            state = st.selectbox(
-                "State", get_options("state")
+            state = st.text_input(
+                "State",
+                value="RJ"
             )
             zip_code = st.number_input(
-                "ZIP Code",
+                "PIN / ZIP Code",
                 min_value=0,
-                value=get_default_int("zip", 10001),
+                value=342001,
                 step=1
             )
             city_pop = st.number_input(
                 "City Population",
                 min_value=0,
-                value=50000,
-                step=100
+                value=1500000,
+                step=1000
             )
             lat = st.number_input(
                 "Latitude",
-                value=get_default_float("lat", 40.7128),
+                value=26.238900,
                 format="%.6f"
             )
             long_value = st.number_input(
                 "Longitude",
-                value=get_default_float("long", -74.0060),
+                value=73.024300,
                 format="%.6f"
             )
             merch_lat = st.number_input(
                 "Merchant Latitude",
-                value=get_default_float("merch_lat", 40.7128),
+                value=26.245000,
                 format="%.6f"
             )
             merch_long = st.number_input(
                 "Merchant Longitude",
-                value=get_default_float("merch_long", -74.0060),
+                value=73.031000,
                 format="%.6f"
             )
             trans_num = st.text_input(
                 "Transaction Number",
-                value="TXN_SAMPLE_001"
+                value="TXN_IND_0001"
             )
             unix_time = st.number_input(
                 "Unix Time",
                 min_value=0,
-                value=1371816865,
+                value=1796101200,
                 step=1
             )
 
